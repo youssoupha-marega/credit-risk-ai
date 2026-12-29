@@ -1,0 +1,9 @@
+name: avant_la_perte
+version: "1.0"
+profile: avant_la_perte
+model-paths: [models]
+models:
+  avant_la_perte:
+    +materialized: view
+flags:
+  send_anonymous_usage_stats: false

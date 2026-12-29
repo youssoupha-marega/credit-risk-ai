@@ -1,0 +1,7 @@
+avant_la_perte:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('RISQUE_BASE', '../donnees/prets.duckdb') }}"
+      threads: 4

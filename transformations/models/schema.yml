@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: prets
+    description: Un prêt versé par ligne, sans nom, adresse ni banque.
+    columns:
+      - name: id
+        data_tests: [unique, not_null]
+      - name: versement
+        data_tests: [not_null]
+      - name: montant
+        data_tests: [not_null]
+      - name: secteur
+        data_tests: [not_null]
+      - name: programme
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - SBA Express Program
+                  - Preferred Lenders Program
+                  - 7a General
+                  - Low Documentation Program
+                  - Certified Lenders Program
+                  - Community Express
+                  - Autre
