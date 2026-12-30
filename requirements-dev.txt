@@ -1,0 +1,6 @@
+-r requirements.txt
+-r requirements-systeme.txt
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.8
+mkdocs-material==9.8.3

@@ -1,0 +1,41 @@
+# Le système complet, pour votre ordinateur seulement : les ports ne sont ouverts qu'en local.
+#   docker compose up --build
+#   Airflow : http://localhost:8080   MLflow : http://localhost:5000   Le jeu : http://localhost:8000
+x-systeme: &systeme
+  image: avant-la-perte-systeme
+  build: { context: ., dockerfile: systeme/Dockerfile }
+
+services:
+  airflow:
+    <<: *systeme
+    command: standalone
+    depends_on: [mlflow]
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      RISQUE_BASE: /projet/donnees/prets.duckdb
+      RISQUE_BRUT: /projet/donnees/brut
+      RISQUE_RAPPORTS: /projet/donnees/rapports
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./risque:/projet/risque:ro
+      - ./transformations:/projet/transformations
+      - ./donnees:/projet/donnees
+
+  mlflow:
+    <<: *systeme
+    entrypoint: /opt/risque/bin/mlflow
+    command: server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --artifacts-destination /mlflow/artefacts --allowed-hosts localhost:*,mlflow:*
+    user: root
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["registre:/mlflow"]
+
+  jeu:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+
+volumes:
+  registre:

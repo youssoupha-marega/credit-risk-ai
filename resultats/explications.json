@@ -1,0 +1,46 @@
+{
+ "2008": {
+  "ancien": {
+   "Montant du prêt": 0.2052,
+   "Part garantie par l'État": 0.0793,
+   "Nombre d'emplois": 0.046,
+   "Crédit renouvelable": 0.3114,
+   "Franchise": 0.0126,
+   "Secteur": 0.1125,
+   "Programme de prêt": 0.2049,
+   "Forme de l'entreprise": 0.0282
+  },
+  "remplacant": {
+   "Montant du prêt": 0.3951,
+   "Part garantie par l'État": 0.0312,
+   "Nombre d'emplois": 0.0352,
+   "Crédit renouvelable": 0.2517,
+   "Franchise": 0.005,
+   "Secteur": 0.135,
+   "Programme de prêt": 0.1074,
+   "Forme de l'entreprise": 0.0394
+  }
+ },
+ "2020": {
+  "ancien": {
+   "Montant du prêt": 0.4926,
+   "Part garantie par l'État": 0.058,
+   "Nombre d'emplois": 0.0956,
+   "Crédit renouvelable": 0.0267,
+   "Franchise": 0.0163,
+   "Secteur": 0.1505,
+   "Programme de prêt": 0.1386,
+   "Forme de l'entreprise": 0.0216
+  },
+  "remplacant": {
+   "Montant du prêt": 0.4987,
+   "Part garantie par l'État": 0.0885,
+   "Nombre d'emplois": 0.0615,
+   "Crédit renouvelable": 0.0548,
+   "Franchise": 0.0091,
+   "Secteur": 0.1613,
+   "Programme de prêt": 0.1098,
+   "Forme de l'entreprise": 0.0163
+  }
+ }
+}

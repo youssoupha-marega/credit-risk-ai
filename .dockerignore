@@ -1,0 +1,12 @@
+.git
+.venv
+donnees
+**/node_modules
+**/dist
+site
+tests
+mlruns
+mlflow.db
+mlartifacts
+transformations/target
+transformations/logs

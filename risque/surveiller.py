@@ -90,11 +90,16 @@ def alerte_niveau(suivi, seuil=1.25):
     return deux_de_suite((suivi.rapport >= seuil) & (suivi.hasard < 0.001), suivi.mois)
 
 
-def alerte_hausse(suivi, seuil):
-    """Le rapport pertes / attendues monte vite par rapport à son niveau habituel."""
+def monte(suivi, seuil):
+    """Mois où le rapport pertes / attendues dépasse nettement son niveau habituel."""
     h = habitude(suivi.rapport)
     sur = poisson.sf(suivi.pertes - 1, suivi.attendues * h) < 0.001
-    return deux_de_suite((suivi.rapport >= seuil * h) & sur, suivi.mois)
+    return (suivi.rapport >= seuil * h) & sur
+
+
+def alerte_hausse(suivi, seuil):
+    """Le rapport pertes / attendues monte vite par rapport à son niveau habituel."""
+    return deux_de_suite(monte(suivi, seuil), suivi.mois)
 
 
 def alerte_simple(suivi, seuil):

@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - run: mkdocs build --strict
+
+  interface:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interface
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: interface/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t jeu .
+      - name: Les pages répondent avec 512 Mo de mémoire
+        run: |
+          docker run -d --name jeu --memory 512m -p 8000:8000 jeu
+          for page in /api/sante / /guide/ /api/docs /api/preuves /api/suivi/2008 /api/decision/2020/garder; do
+            curl --fail --silent --output /dev/null --retry 15 --retry-delay 2 --retry-all-errors "http://localhost:8000$page"
+            echo "$page répond"
+          done
+          docker stats --no-stream jeu
+
+  systeme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+      - run: pip install httpx playwright && playwright install --with-deps chromium
+      - name: Faux prêts, pour ne pas télécharger 900 Mo
+        run: |
+          mkdir -p donnees captures && python tests/fabriquer.py donnees/brut
+          chmod -R 777 donnees transformations
+      - run: docker compose up --build --detach airflow mlflow
+      - name: Airflow s'arrête, une personne décide, MLflow garde sa raison
+        run: python systeme/essai.py 2005-09 captures
+      - if: failure()
+        run: docker compose logs --tail 150
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: captures
+          path: captures
+          retention-days: 14
+
+  deploy:
+    needs: [python, interface, docker, systeme]
+    if: github.event_name == 'push' && vars.HEROKU_APP_NAME != ''
+    runs-on: ubuntu-latest
+    concurrency: heroku
+    env:
+      APP: ${{ vars.HEROKU_APP_NAME }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --provenance=false -t "registry.heroku.com/$APP/web" .
+      - run: npm install --global heroku@10
+      # La clé n'est donnée qu'aux deux étapes qui en ont besoin.
+      - name: Envoyer l'image
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: |
+          echo "$HEROKU_API_KEY" | docker login --username=_ --password-stdin registry.heroku.com
+          docker push "registry.heroku.com/$APP/web"
+      - name: Mettre en ligne
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: heroku container:release web -a "$APP"

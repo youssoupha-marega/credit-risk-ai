@@ -7,7 +7,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-BASE = os.environ.get("RISQUE_BASE", "donnees/prets.duckdb")
+BASE = "donnees/prets.duckdb"
 HORIZON = 36
 NOMBRES = ["montant", "part_garantie", "emplois", "renouvelable", "franchise"]
 CATEGORIES = ["secteur", "programme", "forme"]
@@ -27,8 +27,8 @@ REGLAGES = {
 TOURS = 150
 
 
-def charger(base=BASE):
-    with duckdb.connect(base, read_only=True) as c:
+def charger(base=None):
+    with duckdb.connect(base or os.environ.get("RISQUE_BASE", BASE), read_only=True) as c:
         p = c.execute("select * from prets order by id").df()
     p["versement_m"] = numero(p.mois_versement)
     p["mois_avant_perte"] = p.mois_avant_perte.astype("float64")
