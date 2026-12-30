@@ -10,6 +10,8 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from risque.protection import proteger
+
 RACINE = Path(__file__).parent.parent
 Scene = Literal["2008", "2020"]
 Choix = Literal["garder", "remplacer"]
@@ -50,6 +52,7 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+proteger(app)
 
 
 @app.get("/api/suivi/{scene}", tags=["Surveillance"], summary="Le suivi, mois par mois")
