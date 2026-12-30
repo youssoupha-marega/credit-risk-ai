@@ -16,7 +16,7 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
-COPY risque/__init__.py risque/api.py risque/
+COPY risque/__init__.py risque/api.py risque/protection.py risque/
 COPY resultats/ resultats/
 COPY --from=interface /app/dist interface/dist
 COPY --from=guide /app/site site
