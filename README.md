@@ -2,9 +2,9 @@
 
 **L'alarme sonne. Que faites-vous ?** Un modèle est un calcul. Ici, il prévoit combien de prêts ne seront pas remboursés. Quand le monde change, il vieillit. Ce projet le surveille mois par mois, sur 1,7 million de vrais prêts, puis laisse une personne décider.
 
-**[Jouer](https://avant-la-perte-9937f3917e66.herokuapp.com/)** · [Documentation](https://avant-la-perte-9937f3917e66.herokuapp.com/guide/) · [Essayer l'API](https://avant-la-perte-9937f3917e66.herokuapp.com/api/docs)
+**[Jouer](https://avant-la-perte.youssouphamarega.com/)** · [Documentation](https://avant-la-perte.youssouphamarega.com/guide/) · [Essayer l'API](https://avant-la-perte.youssouphamarega.com/api/docs)
 
-[![L'alarme sonne en octobre 2005 : garder le modèle ou prendre le remplaçant ?](docs/images/jeu.png)](https://avant-la-perte-9937f3917e66.herokuapp.com/)
+[![L'alarme sonne en octobre 2005 : garder le modèle ou prendre le remplaçant ?](docs/images/jeu.png)](https://avant-la-perte.youssouphamarega.com/)
 
 La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
 
@@ -16,7 +16,7 @@ La première ouverture peut prendre quelques secondes : le petit serveur se rév
 
 ## La démo en vidéo
 
-<a href="https://avant-la-perte-9937f3917e66.herokuapp.com/guide/videos/demo.mp4"><img src="docs/images/video.png" width="270" alt="Voir la vidéo : le jeu, puis Airflow, MLflow et Evidently"></a>
+<a href="https://avant-la-perte.youssouphamarega.com/guide/videos/demo.mp4"><img src="docs/images/video.png" width="270" alt="Voir la vidéo : le jeu, puis Airflow, MLflow et Evidently"></a>
 
 Vidéo sans son, avec les vrais écrans.
 
