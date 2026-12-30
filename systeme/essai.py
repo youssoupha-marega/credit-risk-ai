@@ -65,7 +65,7 @@ def main():
     assert version("en_service")["version"] == "1", "Le remplaçant s'est mis en service sans décision"
 
     with sync_playwright() as p:
-        g = p.chromium.launch().new_page(viewport={"width": 1440, "height": 860})
+        g = p.chromium.launch().new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
 
         def capture(nom, adresse, pause=5000):
             g.goto(adresse)

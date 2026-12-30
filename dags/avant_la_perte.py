@@ -54,9 +54,10 @@ def avant_la_perte():
             "- remplaçant : {{ '%.1f' | format(100 * ti.xcom_pull('entrainer_le_remplacant')['prevu_remplacant']) }} %\n"
         ),
         options=["garder", "remplacer"],
+        # Un nom ou une raison vide est refusé plus loin, par risque.cycle.
         params={
-            "nom": Param("", type="string", minLength=2, title="Votre nom"),
-            "raison": Param("", type="string", minLength=5, title="Votre raison"),
+            "nom": Param("", type="string", title="Votre nom"),
+            "raison": Param("", type="string", title="Votre raison"),
         },
     )
     # Les réponses passent par des variables d'environnement : un texte tapé ne devient jamais une commande.
