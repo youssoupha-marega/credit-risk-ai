@@ -1,6 +1,6 @@
 # Les règles du test, écrites avant de l'ouvrir
 
-Ce fichier a été enregistré avant le premier calcul sur les années de test. L'historique Git le montre.
+Ce fichier a été enregistré avant les résultats. L'historique Git montre cet ordre.
 
 ## La question
 
