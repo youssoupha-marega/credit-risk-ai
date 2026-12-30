@@ -23,7 +23,7 @@ function Application() {
         <div>{Object.entries(PAGES).map(([lien, [nom]]) => <a key={lien} href={lien} aria-current={lien === active ? "page" : undefined}>{nom}</a>)}</div>
       </nav>
       <main><Page /></main>
-      <footer><p>Prêts publiés par la <a href="https://data.sba.gov/dataset/7-a-504-foia">U.S. Small Business Administration</a>. Projet indépendant, sans lien avec cette agence. Réalisé par <a href="https://www.youssouphamarega.com">Youssoupha Marega</a>.</p></footer>
+      <footer><p>Prêts publiés par la <a href="https://data.sba.gov/dataset/7a-504-foia">U.S. Small Business Administration</a>. Projet indépendant, sans lien avec cette agence. Réalisé par <a href="https://www.youssouphamarega.com">Youssoupha Marega</a>.</p></footer>
     </>
   );
 }

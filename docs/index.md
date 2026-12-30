@@ -6,6 +6,12 @@ Ce projet surveille un modèle de risque, mois par mois, sur 1,7 million de vrai
 
 [Jouer](/){ .md-button .md-button--primary } [Essayer l'API](/api/docs){ .md-button }
 
+<video controls playsinline preload="metadata" poster="images/video-debut.png" width="270">
+  <source src="videos/demo.mp4" type="video/mp4">
+</video>
+
+Une minute, sans son : le jeu, puis dbt, Airflow, MLflow, Evidently et SHAP.
+
 ## Ce que le test a montré
 
 - **En 2005,** l'alarme a sonné 28 mois avant les grosses pertes, mais surtout par chance. Une règle simple, sans modèle, a sonné le même mois.

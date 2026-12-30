@@ -22,7 +22,7 @@ def main():
         print("Téléchargement :", nom)
         provisoire = cible.with_suffix(".part")
         urllib.request.urlretrieve(BASE + nom, provisoire)
-        # Les fichiers sont en latin-1 par endroits : on les réécrit en UTF-8.
+        # Quelques caractères ne sont pas en UTF-8 : on les remplace pour que DuckDB lise tout.
         with (
             provisoire.open(encoding="utf-8", errors="replace") as e,
             cible.open("w", encoding="utf-8", newline="") as s,

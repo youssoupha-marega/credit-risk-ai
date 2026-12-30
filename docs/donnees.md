@@ -1,6 +1,6 @@
 # Les données
 
-Les prêts viennent de la [U.S. Small Business Administration](https://data.sba.gov/dataset/7-a-504-foia) (SBA). Cette agence garantit une partie des prêts faits par les banques aux petites entreprises. Les fichiers sont publics.
+Les prêts viennent de la [U.S. Small Business Administration](https://data.sba.gov/dataset/7a-504-foia) (SBA). Cette agence garantit une partie des prêts faits par les banques aux petites entreprises. Les fichiers sont publics.
 
 | | |
 |---|---|
